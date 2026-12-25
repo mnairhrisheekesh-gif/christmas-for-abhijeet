@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10241f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <title>A little Christmas wish for Abhijeet</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --cream: #fff5dc;
+      --gold: #f2cf8a;
+      --muted: #d3ddce;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 88%, rgba(52, 94, 65, .42), transparent 38%),
+        radial-gradient(ellipse at 50% -20%, #31594a 0, transparent 56%),
+        linear-gradient(160deg, #10241f, #152b25 60%, #0c1d19);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background-image: radial-gradient(1px 1px at 10% 18%, #fff8df 99%, transparent),
+        radial-gradient(1px 1px at 79% 26%, #fff8df 99%, transparent),
+        radial-gradient(1px 1px at 26% 62%, #fff8df 99%, transparent),
+        radial-gradient(1px 1px at 90% 75%, #fff8df 99%, transparent);
+      background-size: 180px 180px;
+      content: "";
+      opacity: .38;
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 78px 22px 54px;
+      isolation: isolate;
+    }
+
+    .snow {
+      position: fixed;
+      z-index: -1;
+      inset: -10vh 0 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      left: var(--left);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: #fffaf0;
+      opacity: var(--opacity);
+      animation: fall var(--duration) linear var(--delay) infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 112vh, 0); }
+    }
+
+    .controls {
+      position: absolute;
+      top: 20px;
+      right: 22px;
+      display: flex;
+      gap: 9px;
+      font-family: system-ui, sans-serif;
+    }
+
+    .control {
+      border: 1px solid rgba(242, 207, 138, .42);
+      border-radius: 999px;
+      padding: 9px 13px;
+      color: var(--cream);
+      background: rgba(15, 34, 29, .6);
+      font: 500 12px/1 system-ui, sans-serif;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .control:hover { background: rgba(242, 207, 138, .17); transform: translateY(-1px); }
+    .control:focus-visible, .wish-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+    .card {
+      width: min(100%, 560px);
+      padding: clamp(32px, 7vw, 58px) clamp(24px, 7vw, 62px) 42px;
+      border: 1px solid rgba(242, 207, 138, .5);
+      border-radius: 4px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.045), transparent 42%),
+        rgba(16, 37, 31, .82);
+      box-shadow: 0 25px 100px rgba(0, 0, 0, .28), inset 0 0 0 5px rgba(242, 207, 138, .035);
+      text-align: center;
+      animation: arrive .9s ease-out both;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ornament {
+      display: inline-grid;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 20px;
+      place-items: center;
+      border: 1px solid rgba(242, 207, 138, .5);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 24px;
+      box-shadow: 0 0 28px rgba(242, 207, 138, .11);
+    }
+
+    .eyebrow {
+      margin: 0 0 13px;
+      color: var(--gold);
+      font: 600 10px/1.5 system-ui, sans-serif;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #fff8e9;
+      font-size: clamp(39px, 9vw, 63px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1;
+    }
+
+    .subtitle {
+      margin: 17px 0 25px;
+      color: var(--gold);
+      font-size: 17px;
+      font-style: italic;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto 25px;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .divider::before, .divider::after {
+      width: 46px;
+      height: 1px;
+      background: rgba(242, 207, 138, .4);
+      content: "";
+    }
+
+    .message {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .message strong { color: #fff5dc; font-weight: 400; }
+    .wish-button {
+      margin-top: 30px;
+      border: 1px solid rgba(242, 207, 138, .7);
+      border-radius: 2px;
+      padding: 13px 22px;
+      color: #172a22;
+      background: var(--gold);
+      font: 600 11px/1 system-ui, sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .wish-button:hover { background: #ffdfa3; transform: translateY(-2px); }
+
+    .hidden-wish {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows .55s ease, opacity .45s ease, margin .45s ease;
+    }
+    .hidden-wish > div { overflow: hidden; }
+    .hidden-wish.open { grid-template-rows: 1fr; margin-top: 24px; opacity: 1; }
+    .hidden-wish p {
+      margin: 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(242, 207, 138, .25);
+      color: var(--gold);
+      font-size: 16px;
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .signature {
+      margin: 29px 0 0;
+      color: #a9b9ac;
+      font: 11px/1.5 system-ui, sans-serif;
+      letter-spacing: .08em;
+    }
+
+    @media (max-width: 480px) {
+      .page { padding: 78px 16px 35px; }
+      .controls { top: 15px; right: 15px; }
+      .control { padding: 9px 11px; }
+      .message { font-size: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .flake { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="snow" aria-hidden="true"></div>
+    <nav class="controls" aria-label="Page controls">
+      <button class="control" id="music" type="button" aria-pressed="false">♫ Play music</button>
+      <button class="control" id="snow" type="button" aria-pressed="true">❄ Snow on</button>
+    </nav>
+
+    <article class="card">
+      <div class="ornament" aria-hidden="true">✦</div>
+      <p class="eyebrow">A little note for you</p>
+      <h1>Merry Christmas,<br>Abhijeet</h1>
+      <p class="subtitle">Wishing you a season full of cheer</p>
+      <div class="divider" aria-hidden="true">❄</div>
+      <p class="message">
+        Even though we don’t know each other all that well yet,
+        I’m really glad our paths crossed. I hope the coming year
+        brings us more chances to talk, share a few laughs, and
+        <strong>get to know each other better.</strong>
+        <br><br>
+        May your Christmas be full of warmth and good cheer—and may
+        the tough moments of this year slowly fade, making room for
+        brighter days ahead.
+      </p>
+      <button class="wish-button" id="reveal" type="button" aria-expanded="false" aria-controls="extra-wish">Open your little extra wish</button>
+      <div class="hidden-wish" id="extra-wish" aria-live="polite">
+        <div><p>Here’s to fresh starts, happy surprises, and a wonderful new year. You deserve all the good things coming your way. ✨</p></div>
+      </div>
+      <p class="signature">With warm Christmas wishes</p>
+    </article>
+  </main>
+
+  <script>
+    const snowContainer = document.querySelector(".snow");
+    const random = (min, max) => Math.random() * (max - min) + min;
+
+    for (let i = 0; i < 48; i += 1) {
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      flake.style.setProperty("--left", `${random(0, 100)}%`);
+      flake.style.setProperty("--size", `${random(2, 5)}px`);
+      flake.style.setProperty("--opacity", random(.28, .85));
+      flake.style.setProperty("--duration", `${random(9, 20)}s`);
+      flake.style.setProperty("--delay", `${random(-20, 0)}s`);
+      flake.style.setProperty("--drift", `${random(-65, 65)}px`);
+      snowContainer.append(flake);
+    }
+
+    document.querySelector("#snow").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      const isOn = button.getAttribute("aria-pressed") === "true";
+      button.setAttribute("aria-pressed", String(!isOn));
+      button.textContent = isOn ? "❄ Snow off" : "❄ Snow on";
+      snowContainer.hidden = isOn;
+    });
+
+    document.querySelector("#reveal").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!isOpen));
+      button.textContent = isOpen ? "Open your little extra wish" : "A little wish, just for you";
+      document.querySelector("#extra-wish").classList.toggle("open", !isOpen);
+    });
+
+    let audioContext;
+    let musicTimer;
+    let musicNodes = [];
+    let noteIndex = 0;
+    const melody = [
+      659.25, 659.25, 659.25, 0,
+      659.25, 659.25, 659.25, 0,
+      659.25, 783.99, 523.25, 587.33, 659.25,
+      0, 698.46, 698.46, 698.46, 698.46,
+      698.46, 659.25, 659.25, 659.25, 659.25,
+      587.33, 587.33, 659.25, 587.33, 783.99
+    ];
+
+    function playNote(frequency) {
+      if (!frequency || !audioContext) return;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(.0001, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.075, audioContext.currentTime + .025);
+      gain.gain.exponentialRampToValueAtTime(.0001, audioContext.currentTime + .42);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start();
+      oscillator.stop(audioContext.currentTime + .44);
+      musicNodes.push(oscillator);
+      oscillator.onended = () => { musicNodes = musicNodes.filter((node) => node !== oscillator); };
+    }
+
+    document.querySelector("#music").addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      const isPlaying = button.getAttribute("aria-pressed") === "true";
+      if (isPlaying) {
+        window.clearInterval(musicTimer);
+        musicNodes.forEach((node) => node.stop());
+        musicNodes = [];
+        await audioContext?.suspend();
+        button.textContent = "♫ Play music";
+        button.setAttribute("aria-pressed", "false");
+        return;
+      }
+
+      audioContext ??= new AudioContext();
+      await audioContext.resume();
+      button.textContent = "♫ Pause music";
+      button.setAttribute("aria-pressed", "true");
+      playNote(melody[noteIndex % melody.length]);
+      noteIndex = (noteIndex + 1) % melody.length;
+      musicTimer = window.setInterval(() => {
+        playNote(melody[noteIndex % melody.length]);
+        noteIndex = (noteIndex + 1) % melody.length;
+      }, 360);
+    });
+  </script>
+</body>
+</html>
